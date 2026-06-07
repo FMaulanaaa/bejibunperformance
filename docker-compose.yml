@@ -1,0 +1,106 @@
+# Fairness: every app container gets IDENTICAL resources via the anchor below —
+# 1 CPU / 1 GB. Node & Bun are single-threaded per process, so 1 core makes the
+# comparison per-core fair. The host keeps the remaining cores for k6 so the
+# load generator never starves the system under test.
+x-app-limits: &app-limits
+  cpus: "1"
+  mem_limit: 1g
+
+services:
+  express:
+    build: ./express
+    <<: *app-limits
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      NODE_ENV: "production"
+
+  bejibun:
+    build: ./bejibun
+    <<: *app-limits
+    ports:
+      - "3001:3000" # container 3000 -> host 3001
+    environment:
+      APP_HOST: "0.0.0.0"
+      APP_PORT: "3000"
+      APP_ENV: "production"
+      NODE_ENV: "production"
+
+  express-node:
+    build: ./express-node
+    <<: *app-limits
+    ports:
+      - "3002:3000" # container 3000 -> host 3002
+    environment:
+      PORT: "3000"
+      NODE_ENV: "production"
+
+  # Optional load generators (stress profile). Run ONE AT A TIME, never in parallel:
+  #   docker compose run --rm k6-express
+  # k6 image pinned for reproducible test runs.
+  k6-express:
+    image: grafana/k6:2.0.0
+    profiles: ["test"]
+    environment:
+      BASE_URL: "http://express:3000"
+      K6_WEB_DASHBOARD: "true"
+      K6_WEB_DASHBOARD_EXPORT: "/k6/reports/express-report.html"
+    volumes:
+      - ./k6:/k6
+    command: ["run", "/k6/express.js"]
+
+  k6-bejibun:
+    image: grafana/k6:2.0.0
+    profiles: ["test"]
+    environment:
+      BASE_URL: "http://bejibun:3000"
+      K6_WEB_DASHBOARD: "true"
+      K6_WEB_DASHBOARD_EXPORT: "/k6/reports/bejibun-report.html"
+    volumes:
+      - ./k6:/k6
+    command: ["run", "/k6/bejibun.js"]
+
+  k6-express-node:
+    image: grafana/k6:2.0.0
+    profiles: ["test"]
+    environment:
+      BASE_URL: "http://express-node:3000"
+      K6_WEB_DASHBOARD: "true"
+      K6_WEB_DASHBOARD_EXPORT: "/k6/reports/express-node-report.html"
+    volumes:
+      - ./k6:/k6
+    command: ["run", "/k6/express-node.js"]
+
+  k6-calc-express:
+    image: grafana/k6:2.0.0
+    profiles: ["test"]
+    environment:
+      BASE_URL: "http://express:3000"
+      K6_WEB_DASHBOARD: "true"
+      K6_WEB_DASHBOARD_EXPORT: "/k6/reports/calc-express-report.html"
+    volumes:
+      - ./k6:/k6
+    command: ["run", "/k6/calc-express.js"]
+
+  k6-calc-bejibun:
+    image: grafana/k6:2.0.0
+    profiles: ["test"]
+    environment:
+      BASE_URL: "http://bejibun:3000"
+      K6_WEB_DASHBOARD: "true"
+      K6_WEB_DASHBOARD_EXPORT: "/k6/reports/calc-bejibun-report.html"
+    volumes:
+      - ./k6:/k6
+    command: ["run", "/k6/calc-bejibun.js"]
+
+  k6-calc-express-node:
+    image: grafana/k6:2.0.0
+    profiles: ["test"]
+    environment:
+      BASE_URL: "http://express-node:3000"
+      K6_WEB_DASHBOARD: "true"
+      K6_WEB_DASHBOARD_EXPORT: "/k6/reports/calc-express-node-report.html"
+    volumes:
+      - ./k6:/k6
+    command: ["run", "/k6/calc-express-node.js"]

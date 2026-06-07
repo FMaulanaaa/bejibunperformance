@@ -1,0 +1,975 @@
+# Changelog
+All notable changes to this project will be documented in this file.
+
+---
+
+## [v0.4.24](https://github.com/Bejibun-Framework/bejibun/compare/v0.4.23...v0.4.24) - 2026-06-03
+
+### 🩹 Fixes
+
+### 📖 Changes
+#### CORS Configuration Optimization
+Moved CORS resolution from per-request to application startup initialization for significant performance improvements:
+- Requests/sec: ~116% increase (35,835 → 77,538)
+- Average latency: 49% reduction (1.39ms → 0.64ms)
+- Max response time: 52% reduction (53.5ms → 25.3ms)
+
+### 📦 Dependencies
+- Upgraded `@bejibun/core` to v0.4.24
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.4.23](https://github.com/Bejibun-Framework/bejibun/compare/v0.4.22...v0.4.23) - 2026-06-02
+
+### 🩹 Fixes
+
+### 📖 Changes
+#### Counter & Numeric Value Utilities
+This release introduces built-in helpers for managing counters and numeric values across Redis and Cache drivers.
+
+#### Redis Utilities
+Added new Redis helper methods :
+- Added `.exists()` Check whether a key exists
+- Added `.incr()` Increment a numeric value by 1
+- Added `.decr()` Decrement a numeric value by 1
+- Added `.incrBy()` Increment a numeric value by a specified amount
+- Added `.decrBy()` Decrement a numeric value by a specified amount
+
+#### Example :
+```ts
+await Redis.exists("visitors");
+
+await Redis.incr("visitors");
+await Redis.decr("visitors");
+
+await Redis.incrBy("visitors", 10);
+await Redis.decrBy("visitors", 5);
+```
+
+#### Cache Utilities
+Added atomic cache counter operations :
+- Added `.incrementBy()` Increment a numeric value by a specified amount
+- Added `.decrementBy()` Decrement a numeric value by a specified amount
+
+#### Example :
+```ts
+await Cache.incrementBy("cache-key", 10);
+await Cache.decrementBy("cache-key", 5);
+```
+
+These helpers eliminate the need for manual read-modify-write operations and provide a cleaner API for working with numeric values.
+
+### 📦 Dependencies
+- Upgraded `@bejibun/redis` to v0.1.45
+- Upgraded `@bejibun/cache` to v0.1.23
+- Upgraded `@bejibun/core` to v0.4.23
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.4.22](https://github.com/Bejibun-Framework/bejibun/compare/v0.4.2...v0.4.22) - 2026-06-01
+
+### 🩹 Fixes
+- Invalid parameter for specific seeder - [#2](https://github.com/Bejibun-Framework/bejibun-database/issues/2)
+
+### 📖 Changes
+#### WebSocket Controller Enhancements
+To simplify connection management and enable more advanced real-time features, the current WebSocket client instance is now automatically passed to controller methods.
+
+#### New controller signature :
+```ts
+(ws: Bun.ServerWebSocket<any>, message: string | Buffer<ArrayBuffer>)
+```
+
+#### This allows handlers to :
+- Access the active client connection directly
+- Identify the sender without performing additional lookups
+- Broadcast messages more efficiently
+- Build room, presence, and private messaging systems with less boilerplate
+
+#### Updated websocket routing example :
+```ts
+import Router from "@bejibun/core/facades/Router";
+
+export default Router.prefix("chat").group([
+    Router.websocket("/", "ChatWebSocket@handle")
+]);
+```
+
+```ts
+import BaseWebSocket from "@bejibun/core/bases/BaseWebSocket";
+
+export default class ChatWebSocket extends BaseWebSocket {
+    public async handle(ws: Bun.ServerWebSocket<any>, message: string | Buffer<ArrayBuffer>): Promise<void> {
+        for (const connection of super.connections) {
+            if (connection.data.id !== ws.data.id) {
+                if (connection.readyState === 1) {
+                    connection.send(message);
+                }
+            }
+        }
+    }
+}
+```
+
+### 📦 Dependencies
+- Upgraded `@bejibun/core` to v0.4.22
+- Upgraded `@bejibun/database` to v0.1.21
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.4.2](https://github.com/Bejibun-Framework/bejibun/compare/v0.4.1...v0.4.2) - 2026-05-31
+
+### 🩹 Fixes
+
+### 📖 Changes
+- Added `bun test` to run tests in `/tests`
+- Added `.testsPath(path?: string)` path to `tests` directory
+- Added `.websocketsPath(path?: string)` path to `app/websockets` directory
+
+#### Upgrade [@bejibun/core](https://github.com/Bejibun-Framework/bejibun-core) to v0.4.2
+[https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.4.2](https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.4.2)
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.4.1](https://github.com/Bejibun-Framework/bejibun/compare/v0.4.0...v0.4.1) - 2026-05-28
+
+### 🩹 Fixes
+- Fix crashed `bun ace`
+
+### 📖 Changes
+
+#### Upgrade [@bejibun/core](https://github.com/Bejibun-Framework/bejibun-core) to v0.4.1
+[https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.4.1](https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.4.1)
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.4.0](https://github.com/Bejibun-Framework/bejibun/compare/v0.3.16...v0.4.0) - 2026-05-28
+
+### 🩹 Fixes
+
+### 📖 Changes
+- Introduced WebSocket route support with a simple router-based setup
+- Added `Router.websocket()` method for registering WebSocket handlers directly from the router
+- Enabled prefix chaining support for WebSocket routes using `Router.prefix()`
+- Simplified WebSocket initialization to match standard HTTP route definitions for a more consistent developer experience
+
+### Feedback
+- WebSocket routes now feel identical to regular route registration
+- Reduced boilerplate for real-time feature setup
+- Cleaner and more maintainable routing configuration
+
+Example
+```ts
+import Router from "@bejibun/core/facades/Router";
+
+export default Router.prefix("hello").group([
+    Router.websocket("websocket", "ChatWebSocket@handle")
+]);
+```
+
+#### Upgrade [@bejibun/core](https://github.com/Bejibun-Framework/bejibun-core) to v0.4.0
+[https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.4.0](https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.4.0)
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.3.16](https://github.com/Bejibun-Framework/bejibun/compare/v0.3.12...v0.3.16) - 2026-05-25
+
+### 🩹 Fixes
+
+### 📖 Changes
+- Swagger improvements - [#23](https://github.com/Bejibun-Framework/bejibun-core/pull/23)
+- Adds a sleep to `queue:work` if the job is empty to prevent access to the database
+
+#### Upgrade [@bejibun/core](https://github.com/Bejibun-Framework/bejibun-core) to v0.3.16
+[https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.3.16](https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.3.16)
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.3.15](https://github.com/Bejibun-Framework/bejibun/compare/v0.3.12...v0.3.15) - 2026-05-21
+
+### 🩹 Fixes
+- Reworked schedule worker execution logic to fix cron timing inaccuracies
+- Fixed potential duplicate execution caused by cron re-evaluation per tick
+- Fixed drift issues in scheduling caused by `cron-parser.prev()` based checks
+- Fixed possible stuck running state by ensuring cleanup in finally
+- Improved shutdown handling of schedule worker interval
+
+### 📖 Changes
+- Replaced per-tick cron parsing with cached `CronExpression`
+- Added `nextRun` based execution system instead of `lastRuns` tracking
+- Replaced `setInterval` loop with adaptive `setTimeout` scheduler (better timing accuracy)
+- Added `prepareSchedules()` step during boot to register all cron jobs once
+- Improved `run()` execution to await process completion (`proc.exited`)
+- Reduced runtime overhead in scheduler tick loop
+- Reduced CPU usage by eliminating repeated cron parsing every second
+- More efficient scheduler loop using timestamp comparisons instead of cron evaluation
+- Better scaling behavior when many scheduled tasks exist
+- Removed internal reliance on lastRuns tracking system
+- Scheduling logic now depends entirely on precomputed `nextRun`
+- Behavior may differ slightly for edge-case cron expressions due to new evaluation model
+
+#### Upgrade [@bejibun/core](https://github.com/Bejibun-Framework/bejibun-core) to v0.3.15
+[https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.3.15](https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.3.15)
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.3.14](https://github.com/Bejibun-Framework/bejibun/compare/v0.3.12...v0.3.14) - 2026-05-12
+
+### 🩹 Fixes
+- `Router.match()` and `Router.any()` not working - [#20](https://github.com/Bejibun-Framework/bejibun-core/pull/20)
+- Fix route list for multiple method - [#22](https://github.com/Bejibun-Framework/bejibun-core/pull/22)
+
+### 📖 Changes
+- Added `config/route.ts` for route list config
+- Added `bun ace route:list` for list all registered routes
+
+#### Upgrade [@bejibun/core](https://github.com/Bejibun-Framework/bejibun-core) to v0.3.14
+[https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.3.14](https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.3.14)
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.3.13](https://github.com/Bejibun-Framework/bejibun/compare/v0.3.12...v0.3.13) - 2026-05-12
+
+### 🩹 Fixes
+
+### 📖 Changes
+- Added `config/performance.ts` to turn features into on/off for better performances
+
+#### Upgrade [@bejibun/core](https://github.com/Bejibun-Framework/bejibun-core) to v0.3.13
+[https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.3.13](https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.3.13)
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.3.12](https://github.com/Bejibun-Framework/bejibun/compare/v0.2.16...v0.3.12) - 2026-04-27
+
+### 🩹 Fixes
+
+### 📖 Changes
+#### Upgrade [@bejibun/core](https://github.com/Bejibun-Framework/bejibun-core) to v0.3.12
+[https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.3.12](https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.3.12)
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.3.0](https://github.com/Bejibun-Framework/bejibun/compare/v0.2.16...v0.3.0) - 2026-04-22
+
+### 🩹 Fixes
+
+### 📖 Changes
+#### Upgrade [@bejibun/core](https://github.com/Bejibun-Framework/bejibun-core) to v0.3.0
+[https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.3.0](https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.3.0)
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.2.17](https://github.com/Bejibun-Framework/bejibun/compare/v0.2.16...v0.2.17) - 2026-04-15
+
+### 🩹 Fixes
+
+### 📖 Changes
+#### Upgrade [@bejibun/core](https://github.com/Bejibun-Framework/bejibun-core) to v0.2.17
+[https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.2.17](https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.2.17)
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.2.16](https://github.com/Bejibun-Framework/bejibun/compare/v0.2.15...v0.2.16) - 2026-03-18
+
+### 🩹 Fixes
+
+### 📖 Changes
+#### Upgrade [@bejibun/core](https://github.com/Bejibun-Framework/bejibun-core) to v0.2.16
+[https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.2.16](https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.2.16)
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.2.15](https://github.com/Bejibun-Framework/bejibun/compare/v0.2.1...v0.2.15) - 2026-03-02
+
+### 🩹 Fixes
+
+### 📖 Changes
+#### Upgrade [@bejibun/core](https://github.com/Bejibun-Framework/bejibun-core) to v0.2.15
+[https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.2.15](https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.2.15)
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.2.14](https://github.com/Bejibun-Framework/bejibun/compare/v0.2.1...v0.2.14) - 2026-02-27
+
+### 🩹 Fixes
+
+### 📖 Changes
+#### Upgrade [@bejibun/core](https://github.com/Bejibun-Framework/bejibun-core) to v0.2.14
+[https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.2.14](https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.2.14)
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.2.13](https://github.com/Bejibun-Framework/bejibun/compare/v0.2.1...v0.2.13) - 2026-02-22
+
+### 🩹 Fixes
+
+### 📖 Changes
+#### Upgrade [@bejibun/core](https://github.com/Bejibun-Framework/bejibun-core) to v0.2.13
+[https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.2.13](https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.2.13)
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.2.12](https://github.com/Bejibun-Framework/bejibun/compare/v0.2.1...v0.2.12) - 2026-02-22
+
+### 🩹 Fixes
+
+### 📖 Changes
+#### Upgrade [@bejibun/core](https://github.com/Bejibun-Framework/bejibun-core) to v0.2.12
+[https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.2.12](https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.2.12)
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.2.11](https://github.com/Bejibun-Framework/bejibun/compare/v0.2.1...v0.2.11) - 2026-02-13
+
+### 🩹 Fixes
+
+### 📖 Changes
+#### Upgrade [@bejibun/core](https://github.com/Bejibun-Framework/bejibun-core) to v0.2.11
+[https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.2.11](https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.2.11)
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.2.1](https://github.com/Bejibun-Framework/bejibun/compare/v0.2.0...v0.2.1) - 2026-02-13
+
+### 🩹 Fixes
+
+### 📖 Changes
+#### Upgrade [@bejibun/core](https://github.com/Bejibun-Framework/bejibun-core) to v0.2.1
+[https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.2.1](https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.2.1)
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.2.0](https://github.com/Bejibun-Framework/bejibun/compare/v0.1.60...v0.2.0) - 2026-02-12
+
+### 🩹 Fixes
+
+### 📖 Changes
+#### Upgrade [@bejibun/core](https://github.com/Bejibun-Framework/bejibun-core) to v0.2.0
+[https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.2.0](https://github.com/Bejibun-Framework/bejibun-core/releases/tag/v0.2.0)
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.1.60](https://github.com/Bejibun-Framework/bejibun/compare/v0.1.59...v0.1.60) - 2026-02-02
+
+### 🩹 Fixes
+
+### 📖 Changes
+#### Upgrade [@bejibun/core](https://github.com/Bejibun-Framework/bejibun-core) to v0.1.73
+- Fix infinite nested router
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.1.59](https://github.com/Bejibun-Framework/bejibun/compare/v0.1.58...v0.1.59) - 2026-01-19
+
+### 🩹 Fixes
+
+### 📖 Changes
+#### Upgrade [@bejibun/core](https://github.com/Bejibun-Framework/bejibun-core) to v0.1.70
+- Added `S3` storage support
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.1.58](https://github.com/Bejibun-Framework/bejibun/compare/v0.1.57...v0.1.58) - 2025-12-31
+
+### 🩹 Fixes
+
+### 📖 Changes
+#### Upgrade [@bejibun/core](https://github.com/Bejibun-Framework/bejibun-core) to v0.1.66
+- Added `Router.resource()`
+
+Single line code that automatically generates a full set of CRUD.
+
+#### How to use?
+```ts
+import Router from "@bejibun/core/facades/Router";
+import YourController from "@/app/controllers/YourController";
+
+Router.resource("path", YourController);
+Router.resource("path", YourController, {
+    only: ["index", "store"] // "index" | "store" | "show" | "update" | "destroy"
+});
+Router.resource("path", YourController, {
+    except: ["index", "store"] // "index" | "store" | "show" | "update" | "destroy"
+});
+```
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.1.57](https://github.com/Bejibun-Framework/bejibun/compare/v0.1.56...v0.1.57) - 2025-12-29
+
+### 🩹 Fixes
+- Router namespace on group - [#6](https://github.com/Bejibun-Framework/bejibun-core/issues/6)
+
+### 📖 Changes
+#### Upgrade [@bejibun/core](https://github.com/Bejibun-Framework/bejibun-core) to v0.1.65
+- Fix router namespace on group
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.1.56](https://github.com/Bejibun-Framework/bejibun/compare/v0.1.53...v0.1.56) - 2025-12-25
+
+### 🩹 Fixes
+
+### 📖 Changes
+#### Upgrade [@bejibun/core](https://github.com/Bejibun-Framework/bejibun-core) to v0.1.64
+#### Storage
+A filesystem facade, with built-in disk management including disks configuration and build disk at runtime.
+
+- Standard Use
+```ts
+import Storage from "@bejibun/core/facades/Storage";
+
+await Storage.exists("path/to/your/file.ext"); // Check if the file exists
+await Storage.missing("path/to/your/file.ext"); // Check if the file doesn't exists
+await Storage.get("path/to/your/file.ext"); // Get data content
+await Storage.put("path/to/your/file.ext", "content"); // Store content to file
+await Storage.delete("path/to/your/file.ext"); // Delete file
+```
+
+- With Specified Disk
+```ts
+import Storage from "@bejibun/core/facades/Storage";
+
+await Storage.disk("public").exists("path/to/your/file.ext");
+await Storage.disk("public").missing("path/to/your/file.ext");
+await Storage.disk("public").get("path/to/your/file.ext");
+await Storage.disk("public").put("path/to/your/file.ext", "content");
+await Storage.disk("public").delete("path/to/your/file.ext");
+```
+
+- New Disk at Runtime
+```ts
+import Storage from "@bejibun/core/facades/Storage";
+
+await Storage.build({
+    driver: "local", // "local" | DiskDriverEnum.Local
+    root: App.Path.storagePath("custom")
+}).exists("path/to/your/file.ext");
+await Storage.build({
+    driver: "local",
+    root: App.Path.storagePath("custom")
+}).missing("path/to/your/file.ext");
+await Storage.build({
+    driver: "local",
+    root: App.Path.storagePath("custom")
+}).get("path/to/your/file.ext");
+await Storage.build({
+    driver: "local",
+    root: App.Path.storagePath("custom")
+}).put("path/to/your/file.ext", "content");
+await Storage.build({
+    driver: "local",
+    root: App.Path.storagePath("custom")
+}).delete("path/to/your/file.ext");
+```
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.1.53](https://github.com/Bejibun-Framework/bejibun/compare/v0.1.52...v0.1.53) - 2025-12-10
+
+### 🩹 Fixes
+
+### 📖 Changes
+#### Upgrade [@bejibun/core](https://github.com/Bejibun-Framework/bejibun-core) to v0.1.60
+- Convert `ip` to safe filename for rate limiter.
+
+### ❤️Contributors
+- Ghulje ([@ghulje](https://github.com/ghulje))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.1.52](https://github.com/Bejibun-Framework/bejibun/compare/v0.1.51...v0.1.52) - 2025-12-09
+
+### 🩹 Fixes
+
+### 📖 Changes
+#### Upgrade [@bejibun/utils](https://github.com/Bejibun-Framework/bejibun-utils) to v0.1.25
+- `Object.serialize(value: any)` Convert object values into actual value, e.g. `{name: ""}` into `{name: null}`.
+- `Object.parseFormData(value: any)` Convert form data to object and serialized.
+
+#### Upgrade [@bejibun/core](https://github.com/Bejibun-Framework/bejibun-core) to v0.1.58
+- Implement `serialize` and `parseFormData` from [@bejibun/utils](https://github.com/Bejibun-Framework/bejibun-utils) to `BaseController` for cleaner data and more actual data validation.
+
+### ❤️Contributors
+- Ghulje ([@ghulje](https://github.com/ghulje))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.1.51](https://github.com/Bejibun-Framework/bejibun/compare/v0.1.50...v0.1.51) - 2025-12-05
+
+### 🩹 Fixes
+- Hang, when redis not connected - [#7](https://github.com/Bejibun-Framework/bejibun-core/issues/7)
+- Handling for invalid syntax validation - [#8](https://github.com/Bejibun-Framework/bejibun-core/issues/8)
+- Body serialize for empty form data field - [#9](https://github.com/Bejibun-Framework/bejibun-core/issues/9)
+
+#### [@bejibun/utils](https://github.com/Bejibun-Framework/bejibun-utils)
+- Empty validation for file - [#1](https://github.com/Bejibun-Framework/bejibun-utils/issues/1)
+
+### 📖 Changes
+#### Upgrade [@bejibun/utils](https://github.com/Bejibun-Framework/bejibun-utils) to v0.1.23
+- Empty validation for file
+
+#### Upgrade [@bejibun/cache](https://github.com/Bejibun-Framework/bejibun-cache) to v0.1.12
+- Adding `local` connection for file schema.
+
+Now, [@bejibun/cache](https://github.com/Bejibun-Framework/bejibun-cache) has local and redis for cache system.
+If the connection use local, this will cache data as file on storage/cache.
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.1.50](https://github.com/Bejibun-Framework/bejibun/compare/v0.1.49...v0.1.50) - 2025-11-29
+
+### 🩹 Fixes
+- Body parser for multiple keys - [#2](https://github.com/Bejibun-Framework/bejibun-core/issues/2)
+- x402 on nester router - [#3](https://github.com/Bejibun-Framework/bejibun-core/issues/3)
+- Storage directory undefined - [#4](https://github.com/Bejibun-Framework/bejibun-core/issues/4)
+- Unknown actual error on runtime exception - [#5](https://github.com/Bejibun-Framework/bejibun-core/issues/5)
+
+### 📖 Changes
+- Storage adjustment: random string filename.
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.1.49](https://github.com/Bejibun-Framework/bejibun/compare/v0.1.48...v0.1.49) - 2025-11-24
+
+### 🩹 Fixes
+
+### 📖 Changes
+What's New :
+- Adding `Rate Limiter` to limit any action in a certain time.
+
+Available `Rate Limiter` functions :
+- `.attempt(key, limit, callback, duration)` throw an error if limit reached.
+- `.tooManyAttempts(key, limit, duration)` method to check if limit has reached.
+- `.clear(key)` reset the counter.
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+- Ghulje ([@ghulje](https://github.com/ghulje))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.1.48](https://github.com/Bejibun-Framework/bejibun/compare/v0.1.47...v0.1.48) - 2025-11-09
+
+### 🩹 Fixes
+
+### 📖 Changes
+What's New :
+
+Cache with Redis, currently only redis.
+
+- `.remember()` Fetch data from cache if exists
+- `.has()` Check if cache exists
+- `.get()` Fetch data from cache
+- `.add()` Insert data to cache, will return false if cache is already exists
+- `.put()` Update cache data
+- `.forget()` Delete cache
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.1.47](https://github.com/Bejibun-Framework/bejibun/compare/v0.1.46...v0.1.47) - 2025-11-04
+
+### 🩹 Fixes
+
+### 📖 Changes
+What's New :
+
+Everyone can create their own packages,
+and now `Bejibun` support for commands from external packages
+and can be added to `config/command.ts`.
+
+```ts
+const config: Array<Record<string, any>> = [
+    /*
+    {
+        path: "your-dependencies/your-directory-commands",
+        path: "@bejibun/database/commands" // Example
+    }
+    */
+];
+
+export default config;
+```
+
+Or the external package itself can automatically add them to `config/command.ts`
+using the configuration package by creating `configure.ts` in your package root.
+
+When the user runs `bun ace install your-package` it will automatically run the configuration package.
+
+So when user runs `bun ace` your command will appear in the list.
+
+### ❤️Contributors
+- Ghulje ([@ghulje](https://github.com/ghulje))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.1.46](https://github.com/Bejibun-Framework/bejibun/compare/v0.1.45...v0.1.46) - 2025-10-27
+
+### 🩹 Fixes
+
+### 📖 Changes
+What's New :
+- Adding `make:command <file>` to create a new command file
+- Adding `make:controller <file>` to create a new controller file
+- Adding `make:middleware <file>` to create a new middleware file
+- Adding `make:model <file>` to create a new model file
+- Adding `make:validator <file>` to create a new validator file
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+- Ghulje ([@ghulje](https://github.com/ghulje))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.1.45](https://github.com/Bejibun-Framework/bejibun/compare/v0.1.44...v0.1.45) - 2025-10-21
+
+### 🩹 Fixes
+
+### 📖 Changes
+What's New :
+- Move exception handler into `@bejibun/core` and extends to it
+- Move `server.ts` into `@bejibun/core`
+- Restructure routes directory
+
+Chore :
+- Rename `process.env` to `Bun.env`
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+- Ghulje ([@ghulje](https://github.com/ghulje))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.1.44](https://github.com/Bejibun-Framework/bejibun/compare/v0.1.43...v0.1.44) - 2025-10-19
+
+### 🩹 Fixes
+
+### 📖 Changes
+What's New :
+- Now, you can add your own commands on `commands` directory
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+- Ghulje ([@ghulje](https://github.com/ghulje))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.1.43](https://github.com/Bejibun-Framework/bejibun/compare/v0.1.42...v0.1.43) - 2025-10-18
+
+### 🩹 Fixes
+
+### 📖 Changes
+What's New :
+- Move `ace` into `@bejibun/core` package
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+- Ghulje ([@ghulje](https://github.com/ghulje))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.1.42](https://github.com/Bejibun-Framework/bejibun/compare/v0.1.41...v0.1.42) - 2025-10-14
+
+### 🩹 Fixes
+
+### 📖 Changes
+What's New :
+- Move base class into `@bejibun/core` package
+- Integrate with `@bejibun/core` package
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+- Ghulje ([@ghulje](https://github.com/ghulje))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.1.41](https://github.com/Bejibun-Framework/bejibun/compare/v0.1.4...v0.1.41) - 2025-10-12
+
+### 🩹 Fixes
+
+### 📖 Changes
+What's New :
+- Move redis into `@bejibun/redis` package
+- Move enum, str, and some utils to `@bejibun/core` package
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+- Ghulje ([@ghulje](https://github.com/ghulje))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.1.4](https://github.com/Bejibun-Framework/bejibun/compare/v0.1.3...v0.1.4) - 2025-10-12
+
+### 🩹 Fixes
+
+### 📖 Changes
+What's New :
+- Redis
+
+Available Redis :
+- `.connection()` Multiple redis services
+- `.get()` Get value stored on redis
+- `.set()` Set value to redis
+- `.del()` Delete value stored on redis
+- `.subscribe()` Subscribe redis event
+- `subcriber.unsubscribe()` Unsubscribe redis event
+- `.publish()` Publish messages to subscriber
+- `.pipeline()` Redis pipeline
+- `.on()` Subscribe events for `connect` | `disconnect` | `error` 
+- `.off()` Unsubscribe events for `connect` | `disconnect` | `error` 
+- `.connect()` Manually connect to redis
+- `.disconnect()` Manually disconnect from redis, will close all connections if not specify connection name
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+- Ghulje ([@ghulje](https://github.com/ghulje))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.1.3](https://github.com/Bejibun-Framework/bejibun/compare/v0.1.2...v0.1.3) - 2025-10-11
+
+### 🩹 Fixes
+
+### 📖 Changes
+What's New :
+- Adding router for http methods, e.g. `Router.get("get", "TestController@get")`
+- Now, router group support object and array
+
+Chore :
+- Rename `CorsMethodEnum` to `HttpMethodEnum`
+- Move some types to global
+- Adding `RouterInvalidException` exception
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+- Ghulje ([@ghulje](https://github.com/ghulje))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.1.2](https://github.com/Bejibun-Framework/bejibun/compare/v0.1.1...v0.1.2) - 2025-10-10
+
+### 🩹 Fixes
+
+### 📖 Changes
+Refactors :
+- Adding builders for some utils
+- Change some utils from new instance based to static calls
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+- Ghulje ([@ghulje](https://github.com/ghulje))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.1.1](https://github.com/Bejibun-Framework/bejibun/compare/v0.1.0...v0.1.1) - 2025-10-09
+
+### 🩹 Fixes
+
+### 📖 Changes
+What's New :
+- Adding cors config
+- Handle cors routing for preflight
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+- Ghulje ([@ghulje](https://github.com/ghulje))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md
+
+---
+
+## [v0.1.0](https://github.com/Bejibun-Framework/bejibun/compare/v0.1.0...v0.1.0) - 2025-10-08
+
+### 🩹 Fixes
+
+### 📖 Changes
+First release of Bejibun
+
+A typescript framework that run on [Bun](https://bun.com) runtime.
+
+- Adding controllers and base controller
+- Adding exceptions handler
+- Adding middlewares
+- Adding models and base model
+- Adding validators and base validator
+- Adding config (currently only for database)
+- Adding migrations and seeders
+- Adding routing
+
+### ❤️Contributors
+- Havea Crenata ([@crenata](https://github.com/crenata))
+- Ghulje ([@ghulje](https://github.com/ghulje))
+
+**Full Changelog**: https://github.com/Bejibun-Framework/bejibun/blob/master/CHANGELOG.md

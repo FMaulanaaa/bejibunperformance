@@ -1,0 +1,391 @@
+{
+  "openapi": "3.0.0",
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-api-key"
+      },
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "security": [
+    {
+      "ApiKeyAuth": []
+    },
+    {
+      "BearerAuth": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Hello",
+      "description": "Dummy APIs"
+    },
+    {
+      "name": "Test",
+      "description": "Example APIs"
+    }
+  ],
+  "info": {
+    "title": "Route List",
+    "description": "Bejibun Route List",
+    "contact": {
+      "name": "API Support",
+      "email": "havea@bejibun.com",
+      "url": "https://bejibun.com"
+    },
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/Bejibun-Framework/bejibun/blob/master/LICENSE"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:3000",
+      "description": "development server"
+    }
+  ],
+  "paths": {
+    "/api/hello": {
+      "get": {
+        "deprecated": false,
+        "parameters": [],
+        "summary": "Hello",
+        "tags": [
+          "Hello"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Success",
+                  "status": 200
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "deprecated": false,
+        "parameters": [],
+        "summary": "Hello",
+        "tags": [
+          "Hello"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Success",
+                  "status": 200
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/hello/{name}": {
+      "get": {
+        "deprecated": false,
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "summary": "Hello with Name",
+        "tags": [
+          "Hello"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Success",
+                  "status": 200
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/test/redis": {
+      "get": {
+        "deprecated": false,
+        "parameters": [],
+        "summary": "Redis",
+        "tags": [
+          "Test"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Success",
+                  "status": 200
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/test/cache": {
+      "get": {
+        "deprecated": false,
+        "parameters": [],
+        "summary": "Cache",
+        "tags": [
+          "Test"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Success",
+                  "status": 200
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/test/queue": {
+      "get": {
+        "deprecated": false,
+        "parameters": [],
+        "summary": "Queue",
+        "tags": [
+          "Test"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Success",
+                  "status": 200
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/test/get": {
+      "get": {
+        "deprecated": false,
+        "parameters": [],
+        "summary": "Get test list",
+        "tags": [
+          "Test"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Success",
+                  "status": 200
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/test/detail/{id}": {
+      "get": {
+        "deprecated": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "summary": "Get detail list",
+        "tags": [
+          "Test"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Success",
+                  "status": 200
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/test/add": {
+      "post": {
+        "deprecated": false,
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "summary": "Add test data",
+        "tags": [
+          "Test"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Success",
+                  "status": 200
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/test/edit": {
+      "post": {
+        "deprecated": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "summary": "Update test data",
+        "tags": [
+          "Test"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Success",
+                  "status": 200
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/test/delete/{id}": {
+      "delete": {
+        "deprecated": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "summary": "Delete test data",
+        "tags": [
+          "Test"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Success",
+                  "status": 200
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/test/restore/{id}": {
+      "get": {
+        "deprecated": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "summary": "Restore test data",
+        "tags": [
+          "Test"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Success",
+                  "status": 200
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

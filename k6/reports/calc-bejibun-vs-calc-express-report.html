@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>k6 Versus &mdash; Bejibun vs Express &mdash; Bonus Round · Calculation — Bejibun vs Express (Bun)</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+         background:#0b0f17; color:#e5e7eb; padding:32px; }
+  .wrap { max-width:900px; margin:0 auto; }
+  h1 { font-size:24px; margin:0 0 4px; }
+  .sub { color:#94a3b8; margin:0 0 24px; }
+  .headline { background:#111827; border:1px solid #1f2937; border-radius:12px;
+              padding:16px 20px; margin-bottom:24px; font-size:17px; }
+  table { width:100%; border-collapse:collapse; }
+  th,td { padding:12px 14px; text-align:left; border-bottom:1px solid #1f2937; vertical-align:top; }
+  thead th { font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:#94a3b8; }
+  tbody th { font-weight:600; width:34%; color:#cbd5e1; }
+  td small, th small { color:#64748b; font-weight:400; }
+  .legend { display:inline-flex; align-items:center; gap:6px; }
+  .dot { width:10px; height:10px; border-radius:50%; display:inline-block; }
+  .val { font-variant-numeric:tabular-nums; font-weight:600; margin-bottom:6px; }
+  .bar { background:#1f2937; border-radius:6px; height:8px; overflow:hidden; }
+  .bar span { display:block; height:100%; border-radius:6px; }
+  td.best { background:rgba(148,163,184,.06); }
+  .win { color:#22c55e; font-size:12px; font-weight:600; margin-left:6px; }
+  .lose { color:#64748b; font-size:12px; margin-left:6px; }
+  footer { margin-top:24px; color:#64748b; font-size:13px; }
+</style></head>
+<body><div class="wrap">
+  <h1>k6 Versus &mdash; Bejibun vs Express &mdash; Bonus Round · Calculation — Bejibun vs Express (Bun)</h1>
+  <p class="sub">POST /api/calc · payload {number1, number2} · returns {plus, minus, multiply, divide} &middot; lower latency &amp; higher throughput win.</p>
+  <div class="headline"><strong>Bejibun</strong> led throughput &mdash; ~<strong>1.61&times;</strong> over <strong>Express</strong> &middot; p95 latency: Bejibun <strong>11.22ms</strong> &middot; Express <strong>18.8ms</strong>.</div>
+  <table>
+    <thead><tr>
+      <th>Metric</th>
+      <th><span class="legend"><span class="dot" style="background:#22c55e"></span>Bejibun <small>(Bun)</small></span></th><th><span class="legend"><span class="dot" style="background:#a855f7"></span>Express <small>(Bun)</small></span></th>
+    </tr></thead>
+    <tbody>
+    <tr>
+      <th>Throughput <small>(req/s)</small></th>
+      
+      <td class="best">
+        <div class="val">43,131.21 <span class="win">&#9650; best</span></div>
+        <div class="bar"><span style="width:100.0%;background:#22c55e"></span></div>
+      </td>
+      <td class="">
+        <div class="val">26,785.49 <span class="lose">—</span></div>
+        <div class="bar"><span style="width:62.1%;background:#a855f7"></span></div>
+      </td>
+    </tr>
+    <tr>
+      <th>Total requests</th>
+      
+      <td class="best">
+        <div class="val">7,763,526 <span class="win">&#9650; best</span></div>
+        <div class="bar"><span style="width:100.0%;background:#22c55e"></span></div>
+      </td>
+      <td class="">
+        <div class="val">4,821,331 <span class="lose">—</span></div>
+        <div class="bar"><span style="width:62.1%;background:#a855f7"></span></div>
+      </td>
+    </tr>
+    <tr>
+      <th>Iterations</th>
+      
+      <td class="best">
+        <div class="val">7,763,526 <span class="win">&#9650; best</span></div>
+        <div class="bar"><span style="width:100.0%;background:#22c55e"></span></div>
+      </td>
+      <td class="">
+        <div class="val">4,821,331 <span class="lose">—</span></div>
+        <div class="bar"><span style="width:62.1%;background:#a855f7"></span></div>
+      </td>
+    </tr>
+    <tr>
+      <th>Error rate <small>(%)</small></th>
+      
+      <td class="">
+        <div class="val">0 </div>
+        <div class="bar"><span style="width:0.0%;background:#22c55e"></span></div>
+      </td>
+      <td class="">
+        <div class="val">0 </div>
+        <div class="bar"><span style="width:0.0%;background:#a855f7"></span></div>
+      </td>
+    </tr>
+    <tr>
+      <th>Latency avg <small>(ms)</small></th>
+      
+      <td class="best">
+        <div class="val">5.42 <span class="win">&#9650; best</span></div>
+        <div class="bar"><span style="width:58.6%;background:#22c55e"></span></div>
+      </td>
+      <td class="">
+        <div class="val">9.24 <span class="lose">—</span></div>
+        <div class="bar"><span style="width:100.0%;background:#a855f7"></span></div>
+      </td>
+    </tr>
+    <tr>
+      <th>Latency med <small>(ms)</small></th>
+      
+      <td class="best">
+        <div class="val">5.02 <span class="win">&#9650; best</span></div>
+        <div class="bar"><span style="width:58.3%;background:#22c55e"></span></div>
+      </td>
+      <td class="">
+        <div class="val">8.6 <span class="lose">—</span></div>
+        <div class="bar"><span style="width:100.0%;background:#a855f7"></span></div>
+      </td>
+    </tr>
+    <tr>
+      <th>Latency p90 <small>(ms)</small></th>
+      
+      <td class="best">
+        <div class="val">10.19 <span class="win">&#9650; best</span></div>
+        <div class="bar"><span style="width:59.5%;background:#22c55e"></span></div>
+      </td>
+      <td class="">
+        <div class="val">17.12 <span class="lose">—</span></div>
+        <div class="bar"><span style="width:100.0%;background:#a855f7"></span></div>
+      </td>
+    </tr>
+    <tr>
+      <th>Latency p95 <small>(ms)</small></th>
+      
+      <td class="best">
+        <div class="val">11.22 <span class="win">&#9650; best</span></div>
+        <div class="bar"><span style="width:59.7%;background:#22c55e"></span></div>
+      </td>
+      <td class="">
+        <div class="val">18.8 <span class="lose">—</span></div>
+        <div class="bar"><span style="width:100.0%;background:#a855f7"></span></div>
+      </td>
+    </tr>
+    <tr>
+      <th>Latency p99 <small>(ms)</small></th>
+      
+      <td class="best">
+        <div class="val">14.92 <span class="win">&#9650; best</span></div>
+        <div class="bar"><span style="width:63.0%;background:#22c55e"></span></div>
+      </td>
+      <td class="">
+        <div class="val">23.69 <span class="lose">—</span></div>
+        <div class="bar"><span style="width:100.0%;background:#a855f7"></span></div>
+      </td>
+    </tr>
+    <tr>
+      <th>Latency max <small>(ms)</small></th>
+      
+      <td class="best">
+        <div class="val">77.35 <span class="win">&#9650; best</span></div>
+        <div class="bar"><span style="width:64.7%;background:#22c55e"></span></div>
+      </td>
+      <td class="">
+        <div class="val">119.47 <span class="lose">—</span></div>
+        <div class="bar"><span style="width:100.0%;background:#a855f7"></span></div>
+      </td>
+    </tr>
+    <tr>
+      <th>Checks passed <small>(%)</small></th>
+      
+      <td class="">
+        <div class="val">100 </div>
+        <div class="bar"><span style="width:100.0%;background:#22c55e"></span></div>
+      </td>
+      <td class="">
+        <div class="val">100 </div>
+        <div class="bar"><span style="width:100.0%;background:#a855f7"></span></div>
+      </td>
+    </tr>
+    <tr>
+      <th>Max VUs</th>
+      
+      <td class="">
+        <div class="val">500 </div>
+        <div class="bar"><span style="width:100.0%;background:#22c55e"></span></div>
+      </td>
+      <td class="">
+        <div class="val">500 </div>
+        <div class="bar"><span style="width:100.0%;background:#a855f7"></span></div>
+      </td>
+    </tr></tbody>
+  </table>
+  <footer>Generated from k6 summary JSON &middot; per-engine dashboards: calc-bejibun-report.html, calc-express-report.html</footer>
+</div></body></html>
